@@ -1,0 +1,254 @@
+/*
+  Styles for the Home page sections.  
+
+  The hero section occupies the full viewport height and displays
+  the background image supplied by the client.  The blur applied
+  through inline styles in the React component uses the `filter`
+  property.  The second section is a simple white canvas that
+  becomes visible once the user scrolls past the hero.
+*/
+
+.hero {
+  height: 100vh;
+  /* Use the hero artwork supplied in the latest brief.  The existing
+     file `background.png` is replaced by the updated version (see
+     public/background.png).  The image fills the viewport and
+     remains centred on all screen sizes. */
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* The navbar sits on top, so there’s no need for padding here */
+}
+
+.whiteSection {
+  min-height: 100vh;
+  background-color: #ffffff;
+  /* Reduce top and bottom padding to bring the illustrations closer to
+     the hero and to each other. */
+  padding: 1.5rem 1rem;
+}
+
+/*
+  Section containing the animated body illustration and service
+  descriptions.  The container centres its contents and provides
+  breathing room around the illustration and text.
+*/
+/*
+  The body section starts transparent.  It becomes fully visible
+  when the IntersectionObserver marks it as visible (via the
+  `.visible` class).
+*/
+.bodySection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  /* Tighter vertical padding pulls the illustrations up towards the
+     navigation bar and reduces the gap between the image and its
+     caption. */
+  padding: 1rem 1rem;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  /* Separate each service section from the next.  The last section
+     automatically collapses any extra space. */
+  /* Use a smaller margin to reduce the distance between consecutive
+     sections. */
+  margin-bottom: 4rem;
+}
+
+/* When visible, fade the entire section in */
+.visible {
+  opacity: 1;
+}
+
+/*
+  Container for the body images that slides in from the right when the
+  section enters the viewport.  The overflow is hidden to clip
+  off-screen parts during the animation.
+*/
+/*
+  The image container holds both the blurred and sharp versions of the
+  illustration.  The slide‑in animation is applied only when the
+  parent section becomes visible.
+*/
+
+/*
+  The image container is relative so that the sharp image can be
+  absolutely positioned over the blurred one.  A max-width ensures
+  the illustration doesn’t exceed a reasonable size, while
+  margin:auto centres it horizontally.
+*/
+.bodyImageContainer {
+  position: relative;
+  width: 100%;
+  /* Increase the maximum width of the body illustrations so they occupy
+     more space on the page.  On very large screens the images will
+     cap at this width, while on smaller devices they remain fluid. */
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Apply the slide‑in animation only when the parent has the visible class */
+/* Apply the slide‑in animation only when the parent has the visible class */
+.visible .bodyImageContainer {
+  /*
+    Slow down the slide‑in animation considerably.  A longer
+    duration (3 seconds) produces a much smoother entrance for the
+    illustration as the user scrolls, matching the client’s request
+    for a graceful reveal.
+  */
+  animation: slideIn 3s ease-out forwards;
+}
+
+/* When the section should slide in from the left rather than the right,
+   apply this modifier class to the parent.  It overrides the default
+   animation and uses a mirrored keyframe. */
+.left .bodyImageContainer {
+  animation: slideInLeft 3s ease-out forwards;
+}
+
+/* Reduce the size of the face illustration so it doesn’t dominate
+   the layout.  Apply this modifier class to the parent section. */
+.face .bodyImageContainer {
+  max-width: 700px;
+}
+
+/*
+  Keyframes for horizontal slide-in animation: the element begins
+  fully translated to the right and fades in while moving to its
+  natural position.
+*/
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Mirror of the horizontal slide-in animation used for left‑to‑right
+   reveals.  The element begins fully translated off the left edge
+   and fades in as it moves to its natural position. */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* A marker class applied to the facial section.  It doesn’t need
+   styles itself but acts as a hook for child selectors above. */
+.face {}
+
+/* Common sizing for the two images.  They are absolutely positioned
+   and centred horizontally within their container. */
+/*
+  The blurred image is displayed normally and defines the height of
+  the container.  It spans the full width of the container while
+  preserving its aspect ratio.
+*/
+.blur {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  /*
+    Mirror the transition defined on the sharp image so both images
+    cross‑fade in tandem.  Without a transition here the blurred
+    version would instantly disappear on hover, causing a white
+    flash.  Matching the durations ensures a smooth blend in
+    both directions.
+  */
+  transition: opacity 1.2s ease;
+}
+
+/*
+  The sharp image is positioned on top of the blurred one.  It
+  covers the container completely and transitions its opacity on
+  hover.
+*/
+.net {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /*
+    Increase the duration of the fade to and from the sharp image.  A
+    1.2 second transition gives the hover effect more time to develop,
+    preventing sudden flashes as the images cross‑fade.  The same
+    timing is mirrored on the blurred image below for a seamless
+    transition in both directions.
+  */
+  transition: opacity 1.2s ease;
+}
+
+/* On hover, reveal the sharp image and hide the blurred one */
+.bodyImageContainer:hover .net {
+  opacity: 1;
+}
+
+.bodyImageContainer:hover .blur {
+  /* Fade the blurred version out at the same pace as the sharp one
+     fades in.  Without this explicit transition the blurred image
+     would disappear instantly, creating a distracting flash. */
+  opacity: 0;
+}
+
+/* Styling for the service text below the illustration */
+/* Fade in the service text once the section is visible */
+.serviceTexts {
+  margin-top: 1.5rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.visible .serviceTexts {
+  opacity: 1;
+}
+
+.serviceTexts h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  /* The client specified the "The Seasons" typeface in bold for
+     service titles.  Falling back to a generic serif preserves the
+     intended refined look when the custom font is unavailable. */
+  font-family: 'The Seasons', serif;
+  font-weight: 700;
+}
+
+.serviceTexts p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 800px;
+  /* Use Century Gothic for body copy as requested.  If the font
+     isn’t installed on the client’s system the browser falls back
+     through the sans‑serif stack. */
+  font-family: 'Century Gothic', 'Arial', sans-serif;
+}
+
+/* When using lists for service descriptions, align text to the left and
+   reset default margins so the content sits centred under the
+   illustration. */
+.serviceTexts ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  text-align: left;
+  max-width: 800px;
+  font-family: 'Century Gothic', 'Arial', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}

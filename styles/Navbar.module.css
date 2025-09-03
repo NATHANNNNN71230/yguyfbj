@@ -1,0 +1,94 @@
+/*
+  Styles for the Epione navigation bar.
+
+  The glassmorphism effect is achieved by combining a
+  semi‑transparent background, a backdrop blur and a subtle border
+  around the container. The bar floats at the top of the page and
+  stretches nearly the full width of the viewport with some margin.
+*/
+
+.navbar {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Slightly narrower bar with more margin on the sides */
+  width: 90%;
+  max-width: 1000px;
+  /* Reduced height via smaller padding */
+  padding: 0.5rem 1rem;
+  /* Use CSS grid to centre the middle element regardless of neighbouring widths */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  /* Enhanced glassmorphism: lighter background, stronger border and blur */
+  /* Warm glassmorphism: subtle warm tint and border */
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  /* Smooth transitions for blur and background */
+  transition: backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease,
+    background 0.4s ease;
+  /* Warmer shadow using a colour from the provided palette (ED9C53) */
+  box-shadow: 0 4px 24px rgba(237, 156, 83, 0.35);
+  z-index: 100;
+}
+
+/* Intensify the blur and background opacity on hover for a gradual blur effect */
+/* Intensify the blur and background opacity on hover for a more
+   pronounced glass effect */
+.navbar:hover {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  /* Increase opacity on hover for a more pronounced effect */
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+
+/* Remove the old link and button styles as the navigation now consists solely of icons */
+
+/* Right container: holds the Google Maps logo */
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Center container: holds the Doctolib logo and centres it horizontally */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sizing for the Doctolib and Google Maps icons */
+/* Make the Doctolib logo slightly taller to improve legibility */
+/*
+  Size for the Doctolib logo.  The original asset was a bit too
+  large compared to the overall height of the navigation bar.  By
+  reducing the height to 28px the logo remains legible while
+  appearing more balanced relative to the Google Maps pin.  Width
+  scales automatically to preserve the aspect ratio.
+*/
+.doctolibLogo {
+  height: 28px;
+  width: auto;
+}
+
+.googleMapsLogo {
+  height: 32px;
+  width: auto;
+}
